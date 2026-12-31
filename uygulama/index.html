@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>İlanDenetle</title>
+<meta name="description" content="İkinci el ilanında eksik bilgiyi ve alıcıyı kaçıran sözleri bulur, yerine asılacak temiz ilanı yazar.">
+<meta name="theme-color" content="#e4e8e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f2527" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="simge-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="yazitipi/saira-stencil-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="tema.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg class="gizle" aria-hidden="true">
+  <symbol id="i-kopya" viewBox="0 0 20 20"><path d="M7 3h9v11M4 6h9v11H4z"/></symbol>
+  <symbol id="i-kalem" viewBox="0 0 20 20"><path d="M4 16l1-4 8-8 3 3-8 8zM11 6l3 3"/></symbol>
+  <symbol id="i-sil" viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11"/></symbol>
+  <symbol id="i-tema" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path class="dolu" d="M10 3a7 7 0 0 1 0 14z"/></symbol>
+</svg>
+
+<header class="ust">
+  <div class="levha"><b>İlanDenetle</b></div>
+  <nav aria-label="İşlemler">
+    <button id="yukle" class="duz" hidden>Uygulama olarak yükle</button>
+    <button id="yeni" class="duz">Yeni ilan</button>
+    <button id="ilanlarim" class="duz">İlanlarım<span id="sayi"></span></button>
+    <button id="tema" class="duz ikon" aria-label="Görünüm"><svg><use href="#i-tema"/></svg></button>
+  </nav>
+</header>
+
+<main>
+  <div class="yazi">
+    <h1>KÖTÜ İLAN YAPIŞTIRMAK YASAKTIR</h1>
+    <p>İlanını sarı kâğıda yapıştır. Eksik bilgileri ve alıcıyı kaçıran sözleri bulur, yanına asılacak temiz ilanı yazar. Yazdıkların bu cihazdan çıkmaz.</p>
+  </div>
+
+  <div class="ilanlar">
+    <section class="kagit sari" aria-labelledby="b-senin">
+      <div class="govde">
+        <div class="kunye">
+          <h2 id="b-senin">Senin ilanın</h2>
+          <div class="muhur" id="muhur-1" hidden></div>
+        </div>
+        <p id="ornek-notu" class="ornek" hidden>ÖRNEK, uydurmadır. Kaydedilmez.</p>
+        <div class="ikili">
+          <label for="kategori">Ne satıyorsun?<select id="kategori"></select></label>
+          <label for="fiyat">Fiyat<input id="fiyat" inputmode="decimal" autocomplete="off" maxlength="40" placeholder="12500" aria-describedby="fiyat-notu"></label>
+        </div>
+        <p id="fiyat-notu" class="not" role="status"></p>
+        <label for="baslik">Başlık</label>
+        <div class="alan"><div class="katman" aria-hidden="true"></div><textarea id="baslik" rows="1" maxlength="300" autocomplete="off" placeholder="Sitedeki başlığın"></textarea></div>
+        <label for="aciklama">Açıklama</label>
+        <div class="alan uzun"><div class="katman" aria-hidden="true"></div><textarea id="aciklama" maxlength="20000" autocomplete="off" placeholder="Açıklamanı olduğu gibi yapıştır. Kötü olması sorun değil."></textarea></div>
+        <div id="ornekler" class="ornekler"></div>
+      </div>
+      <div class="serit-basi" id="serit-basi" hidden><p id="serit-notu"></p><button id="hepsi" type="button" class="duz kucuk"></button></div>
+      <ul id="seritler" class="seritler" aria-label="Alıcının soracağı sorular"></ul>
+    </section>
+
+    <section class="kagit beyaz" aria-labelledby="b-temiz">
+      <div class="govde">
+        <div class="kunye">
+          <h2 id="b-temiz">Asılacak ilan</h2>
+          <div class="muhur" id="muhur-2" hidden></div>
+        </div>
+        <div id="temiz"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="alt" class="alt" hidden>
+    <section aria-labelledby="b-bulgu"><h2 id="b-bulgu">Alıcıyı ne kaçırıyor?</h2><div id="bulgular"></div></section>
+    <section aria-labelledby="b-cikan"><h2 id="b-cikan">Yeni ilana almadıklarım</h2><div id="cikanlar"></div></section>
+    <section aria-labelledby="b-foto"><h2 id="b-foto">Fotoğrafları bu sırayla koy</h2><div id="fotograflar"></div></section>
+  </div>
+</main>
+
+<footer>
+  <p>Kurallarla çalışır, yapay zekâ yok. İlan sitelerine bağlanmaz, fiyat önermez, bilmediğini yazmaz. <a href="https://github.com/rifo5/ilandenetle" rel="noreferrer">Kaynağı</a></p>
+</footer>
+
+<dialog id="soru" aria-labelledby="s-baslik"><form method="dialog" id="s-form" novalidate></form></dialog>
+<dialog id="liste" aria-labelledby="l-baslik"><div id="l-ic"></div></dialog>
+<div id="bildirim" role="status" aria-live="polite"></div>
+</body>
+</html>

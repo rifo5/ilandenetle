@@ -1,0 +1,15 @@
+{
+  "name": "ilandenetle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "İkinci el ilanının neden satmadığını gösterir, eksiğini sorar, yenisini yazar.",
+  "scripts": {
+    "test": "node --test --test-concurrency=4 \"tests/*.test.mjs\""
+  },
+  "devDependencies": {
+    "gifenc": "^1.0.3",
+    "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0"
+  }
+}
