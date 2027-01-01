@@ -6,6 +6,8 @@ Sayfa bir sokak duvarıdır. Sol tarafa kendi ilanını asarsın, altında "Gara
 
 Bilmediğini uydurmaz: yeni ilandaki her bilgi ya senin metninden ya da verdiğin cevaptan gelir.
 
+**[Tarayıcıda aç](https://rifo5.github.io/ilandenetle/)**, kurulum istemez, telefonda da çalışır.
+
 ![Sarı kâğıttaki kötü ilanın altından soru şeritleri koparılıyor, cevaplar sağdaki beyaz ilana yazılıyor, puanı 61'den 92'ye çıkıyor](docs/kullanim.gif)
 
 ## Önce, sonra
@@ -50,15 +52,15 @@ Diğer bilgiler:
 
 ## Başlat
 
-[Python](https://www.python.org/downloads) 3.9 ya da üstü gerekir. Kurarken **Add python.exe to PATH** kutusunu işaretle.
+En kısası [rifo5.github.io/ilandenetle](https://rifo5.github.io/ilandenetle/) adresini açmak. Kendi bilgisayarında çalıştırmak istersen [Python](https://www.python.org/downloads) 3.9 ya da üstü gerekir. Kurarken **Add python.exe to PATH** kutusunu işaretle.
 
 1. Bu sayfada **Code > Download ZIP** de ve klasörü çıkar.
 2. `baslat.bat` dosyasına çift tıkla. Kurulacak bir şey yok, internet de istemez.
 3. İlanını sarı kâğıda yapıştır. Önce denemek istersen altındaki örneklerden birine bas.
 
-**Uygulama olarak yükle:** Chrome ya da Edge'de adres çubuğunun sağındaki yükleme simgesine bas. İlanDenetle kendi penceresiyle açılır, `baslat.bat` çalışmasa da olur.
+**Uygulama olarak yükle:** Chrome ya da Edge'de adres çubuğunun sağındaki yükleme simgesine bas. Android'de Chrome menüsünden **Ana ekrana ekle** de. İlanDenetle kendi penceresiyle açılır, sonra internet de `baslat.bat` da gerekmez.
 
-**Telefondan:** `telefondan-kullan.bat` dosyasını aç, yazdığı adresi aynı Wi-Fi'daki telefonunda aç. İlanların hangi cihazda yazdıysan orada kalır.
+**İnternetsiz telefondan:** `telefondan-kullan.bat` dosyasını aç, yazdığı adresi aynı Wi-Fi'daki telefonunda aç. İlanların hangi cihazda yazdıysan orada kalır.
 
 ## Neler yapıyor
 
@@ -98,6 +100,8 @@ Yani yeni metin aşağı yukarı yedi ilanda bir elle düzeltme istedi. Üçünc
 
 Hiçbir yere. Yazdıkların tarayıcının kendi deposunda durur, sayfanın internete bağlanması [CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) ile kapalıdır. Tarayıcı verilerini temizlersen kayıtlı ilanların da silinir.
 
+İnternetteki sayfayı GitHub barındırır. Sayfayı açtığını görür, yazdıklarını görmez.
+
 `baslat.bat` yalnızca kendi bilgisayarına (`127.0.0.1`) açılır. `telefondan-kullan.bat` sayfayı ev ağına da açar ama ağdakiler yalnızca boş sayfayı görür, senin ilanlarını göremez.
 
 ## Sınırları
@@ -109,8 +113,8 @@ Hiçbir yere. Yazdıkların tarayıcının kendi deposunda durur, sayfanın inte
 - Fotoğrafını görmez, yalnızca ne çekeceğini söyler.
 - Araba, ev ve iş ilanı için soruları yok.
 - Türkçe ilanlar için. İngilizce metinde yalnızca birkaç şeyi tanır.
-- Kayıtlı ilanlar tarayıcıya ve adrese bağlıdır. 8017 portu doluysa başka porttan açılır, o zaman eski ilanların görünmez. Program bunu söyler.
-- Telefonda sayfa ancak bilgisayarda `telefondan-kullan.bat` açıkken çalışır. Ev ağı adresi `http` olduğu için telefona uygulama olarak yüklenemez, çevrimdışı açılmaz.
+- Kayıtlı ilanlar tarayıcıya ve adrese bağlıdır. İnternetteki sayfada yazdığın, `baslat.bat` ile açılanda görünmez. 8017 portu doluysa başka porttan açılır, o zaman eski ilanların görünmez. Program bunu söyler.
+- `telefondan-kullan.bat` ile açılan adres ancak bilgisayarda o pencere açıkken çalışır ve `http` olduğu için telefona yüklenemez. Yüklemek için internetteki sayfayı kullan.
 - Uygulama olarak yükleme koşulları ve çevrimdışı açılış denendi, yükleme penceresinin kendisine tıklanmadı.
 - Gerçek bir telefonda, Firefox'ta ve Safari'de denenmedi. Telefon görünümü Chrome'da telefon boyutuyla denendi. Yalnızca Windows 11'de çalıştırıldı.
 
